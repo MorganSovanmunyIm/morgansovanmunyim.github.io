@@ -1,6 +1,6 @@
 ﻿# Morgan Sovanmuny Im | Portfolio
 
-A personal portfolio for showcasing projects, the work behind them, and how to get in touch. The starter includes a filterable project gallery with clearly labeled demo entries.
+A personal portfolio for showcasing projects, the work behind them, and how to get in touch.
 
 ## Preview locally
 
@@ -8,7 +8,7 @@ From the repository root, run `python -m http.server 8000` and open http://local
 
 ## Add your work
 
-Edit the `projects` array in `app.js`. Give each project a unique ID, a title, a category, and a short description of your contribution and its outcome. Set the optional `url` to a public project, demo, or case study. Edit the About copy in the same file.
+Edit `content.js` to update the profile, résumé URL, projects, and process steps. Give each project a unique ID, a title, category tags, and a short summary of your contribution and its outcome. For a cover, supply its repository-relative URL, intrinsic dimensions, and descriptive alt text. Pair an optional destination `url` with a `linkLabel` such as “View project” or “View case study”. Category filters appear when the published projects have at least two distinct tags.
 
 ## Publish to GitHub Pages
 

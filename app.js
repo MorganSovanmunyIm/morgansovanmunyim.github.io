@@ -1,82 +1,77 @@
-﻿import { createElement as h, useState } from 'react';
+import { createElement as h, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
+import { ActionLink, ProcessSteps, ProjectGallery, SectionHeading, SiteHeader } from './components.js';
+import { processSteps, profile, projects } from './content.js';
 
-const projects = [
-  {
-    id: 'portfolio',
-    title: 'Portfolio starter',
-    category: 'Web',
-    description: 'A React portfolio demo with project filters and a static GitHub Pages setup.',
-    url: 'https://github.com/MorganSovanmunyIm/morgansovanmunyim',
-  },
-  {
-    id: 'analysis-demo',
-    title: 'Analysis project example',
-    category: 'Data',
-    description: 'Demo entry. Replace this with an analysis you completed and describe what you found.',
-  },
-  {
-    id: 'tool-demo',
-    title: 'Tool project example',
-    category: 'Tools',
-    description: 'Demo entry. Replace this with a tool you built and explain who it helped.',
-  },
-];
-
-const categories = [...new Set(projects.map((project) => project.category))];
-const github = 'https://github.com/MorganSovanmunyIm';
-
-function ProjectCard({ project }) {
-  return h('li', { className: 'project' },
-    h('article', null,
-      h('p', { className: 'category' }, project.category),
-      h('h3', null, project.title),
-      h('p', null, project.description),
-      project.url && h('a', { href: project.url }, `View ${project.title}`),
+function Hero() {
+  return h('section', { className: 'hero shell', 'aria-labelledby': 'name' },
+    h('div', { className: 'hero-copy' },
+      h('div', { className: 'hero-kicker' },
+        h('span', { className: 'eyebrow' }, 'Portfolio'),
+        h('span', { className: 'hero-rule', 'aria-hidden': true }, '✦'),
+      ),
+      h('h1', { id: 'name', 'aria-label': profile.name },
+        profile.nameLines.map((line, index) => h(index === 1 ? 'em' : 'span', { key: line }, line)),
+      ),
+      h('p', null, profile.introduction),
+      h('div', { className: 'hero-actions' },
+        h(ActionLink, { href: '#work' }, 'View my work'),
+        h(ActionLink, { href: '#about', variant: 'outline', arrow: false }, 'About me'),
+      ),
     ),
   );
 }
 
 function Portfolio() {
-  const [category, setCategory] = useState(null);
-  const visibleProjects = category
-    ? projects.filter((project) => project.category === category)
-    : projects;
+  useEffect(() => {
+    // The target may mount after the browser first tries to resolve the fragment.
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
 
-  return h('div', { className: 'page' },
-    h('header', null,
-      h('nav', { 'aria-label': 'Main navigation' },
-        h('a', { href: '#work' }, 'Work'),
-        h('a', { href: '#about' }, 'About'),
-        h('a', { href: github }, 'GitHub'),
+  return h('div', { id: 'top' },
+    h('a', { className: 'skip-link', href: '#main' }, 'Skip to content'),
+    h('div', { className: 'hero-band dark-surface' },
+      h('picture', { className: 'hero-art' },
+        h('source', { media: '(max-width: 43.74rem)', srcSet: './assets/lily-narrow.webp' }),
+        h('img', { src: './assets/lily-hero.webp', alt: '', fetchPriority: 'high' }),
+      ),
+      h(SiteHeader, { profile }),
+      h(Hero),
+    ),
+    h('main', { id: 'main', className: 'editorial-band', tabIndex: -1 },
+      h('section', { className: 'shell work', id: 'work', tabIndex: -1, 'aria-labelledby': 'work-title' },
+        h(SectionHeading, {
+          id: 'work-title',
+          eyebrow: 'Featured work',
+          title: 'Selected',
+          emphasis: 'Work',
+          description: 'A closer look at what I built and the decisions behind it.',
+        }),
+        h(ProjectGallery, { projects }),
+      ),
+      h('section', { className: 'shell process', id: 'process', tabIndex: -1, 'aria-labelledby': 'process-title' },
+        h(SectionHeading, {
+          id: 'process-title',
+          eyebrow: 'My approach',
+          title: 'Research. Design.',
+          emphasis: 'Iterate.',
+          description: 'From understanding the problem to testing and refining a solution.',
+        }),
+        h(ProcessSteps, { steps: processSteps }),
+      ),
+      h('section', { className: 'shell about', id: 'about', tabIndex: -1, 'aria-labelledby': 'about-title' },
+        h('div', { className: 'about-note' },
+          h('h2', { id: 'about-title' }, 'About me'),
+          h('p', null, profile.about),
+        ),
       ),
     ),
-    h('main', null,
-      h('section', { className: 'hero', 'aria-labelledby': 'name' },
-        h('h1', { id: 'name' }, 'Morgan Sovanmuny Im'),
-        h('p', null, 'A portfolio of my projects and the work behind them.'),
-      ),
-      h('section', { id: 'work', 'aria-labelledby': 'work-title' },
-        h('h2', { id: 'work-title' }, 'Selected work'),
-        h('div', { className: 'filters', role: 'group', 'aria-label': 'Filter projects' },
-          [null, ...categories].map((option) => h('button', {
-            key: option ?? 'all',
-            type: 'button',
-            'aria-pressed': category === option,
-            onClick: () => setCategory(option),
-          }, option ?? 'All')),
+    h('footer', { className: 'contact dark-surface', id: 'contact', tabIndex: -1, 'aria-labelledby': 'contact-title' },
+      h('div', { className: 'shell contact-content' },
+        h('h2', { id: 'contact-title' },
+          'Let’s create something', h('br'), h('em', null, 'thoughtful'), ' together.',
         ),
-        h('p', { className: 'visually-hidden', role: 'status' },
-          `${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projects'} shown`,
-        ),
-        h('ul', { className: 'projects' },
-          visibleProjects.map((project) => h(ProjectCard, { key: project.id, project })),
-        ),
-      ),
-      h('section', { id: 'about', 'aria-labelledby': 'about-title' },
-        h('h2', { id: 'about-title' }, 'About'),
-        h('p', null, 'I’m Morgan. You can find my repositories and follow my work on GitHub.'),
-        h('a', { href: github }, 'View my GitHub profile'),
+        h(ActionLink, { href: profile.github }, 'Find me on GitHub'),
       ),
     ),
   );
