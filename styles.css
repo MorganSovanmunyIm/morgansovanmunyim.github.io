@@ -443,7 +443,9 @@ em { color: var(--berry); }
 }
 
 @media (max-width: 48rem) {
-  .site-header { min-height: 4rem; justify-content: space-between; }
+  .site-header { min-height: 4rem; justify-content: space-between; gap: clamp(.55rem, 3vw, 1rem); }
+  .wordmark { font-size: clamp(1.75rem, 6.9vw, 2.125rem); min-width: 0; flex: 0 0 auto; touch-action: manipulation; }
+  .masthead-rule { min-width: .25rem; }
   .masthead-action { display: none; }
   .menu-toggle {
     display: block;
