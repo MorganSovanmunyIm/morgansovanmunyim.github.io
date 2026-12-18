@@ -11,7 +11,7 @@ export const profile = {
     'I’m currently studying Interactive Design with a focus on User Experience at SAIT, where I’ve found a way to bring my curiosity, creativity and analytical side together. What I love about design is that there’s always something new to discover, a different perspective to consider or a better question to ask.',
     'I’m still learning, growing and figuring things out along the way, and honestly, that’s one of my favourite parts of the journey.',
   ],
-  funFact: 'Yes, Im is actually my last name. So “I’m Morgan” is a little more literal than it sounds.',
+  funFact: 'I’m Morgan Im. A designer with a conveniently pun-worthy last name.',
   interests: [
     { title: 'A gamer', description: 'Always up for a little friendly competition.' },
     { title: 'A cat mom', description: 'Bean and Luna are my little world.' },
