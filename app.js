@@ -1,7 +1,7 @@
 import { createElement as h, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ActionLink, ProcessSteps, ProjectGallery, SectionHeading, SiteHeader } from './components.js?v=im-wordmark-v2';
-import { processSteps, profile, projects } from './content.js?v=about-v1';
+import { processSteps, profile, projects } from './content.js?v=about-fact-v1';
 
 function Hero() {
   return h('section', { className: 'hero shell', 'aria-labelledby': 'name' },
@@ -36,8 +36,9 @@ function AboutMe() {
       h('div', { className: 'about-copy' },
         profile.about.map(paragraph => h('p', { key: paragraph }, paragraph)),
       ),
-      h('div', { className: 'about-philosophy' },
-        h('p', null, profile.philosophy),
+      h('div', { className: 'about-fact' },
+        h('p', { className: 'eyebrow' }, 'A little fun fact'),
+        h('p', null, profile.funFact),
       ),
     ),
     h('section', { className: 'about-interests', 'aria-labelledby': 'interests-title' },

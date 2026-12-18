@@ -426,12 +426,19 @@ em { color: var(--berry); }
   max-width: 68ch;
 }
 
-.about-philosophy {
+.about-fact {
   border-inline-start: 1px solid var(--line);
   padding: 1rem 0 1rem clamp(1.25rem, 3vw, 2.25rem);
   color: var(--berry);
   font: italic 500 clamp(1.9rem, 3.5vw, 3rem)/1.06 var(--display);
   letter-spacing: -.025em;
+}
+
+.about-fact .eyebrow {
+  margin-block-end: .7rem;
+  font-family: var(--body);
+  font-style: normal;
+  line-height: 1.45;
 }
 
 .about-interests { margin-block-start: clamp(2.25rem, 5vw, 3.5rem); }
@@ -466,7 +473,7 @@ em { color: var(--berry); }
 @media (max-width: 58rem) {
   .about-layout { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.5rem; }
   .about-copy { max-width: 70ch; }
-  .about-philosophy { max-width: 30ch; }
+  .about-fact { max-width: 30ch; }
   .personal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
