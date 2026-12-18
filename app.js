@@ -1,6 +1,6 @@
 import { createElement as h, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ActionLink, ProcessSteps, ProjectGallery, SectionHeading, SiteHeader } from './components.js';
+import { ActionLink, ProcessSteps, ProjectGallery, SectionHeading, SiteHeader } from './components.js?v=im-wordmark-v2';
 import { processSteps, profile, projects } from './content.js';
 
 function Hero() {
