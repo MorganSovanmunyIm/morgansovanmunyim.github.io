@@ -9,7 +9,7 @@
   --pill: linear-gradient(175deg, #f1d8e9 5%, #d7afd2 56%, #c89ec8);
   --display: "Cormorant Garamond", Georgia, serif;
   --body: "DM Sans", system-ui, sans-serif;
-  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --gutter: clamp(1.25rem, 2.25vw, 2rem);
   --radius: .8rem;
   --motion: 160ms ease;
   color: var(--ink);
