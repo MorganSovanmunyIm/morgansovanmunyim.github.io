@@ -1,7 +1,7 @@
 import { createElement as h, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ActionLink, ProcessSteps, ProjectGallery, SectionHeading, SiteHeader } from './components.js?v=im-wordmark-v2';
-import { processSteps, profile, projects } from './content.js?v=about-fact-v1';
+import { processSteps, profile, projects } from './content.js?v=about-fact-v2';
 
 function Hero() {
   return h('section', { className: 'hero shell', 'aria-labelledby': 'name' },
