@@ -30,7 +30,7 @@ function AboutMe() {
         h('span', { className: 'section-rule', 'aria-hidden': true }),
         h('span', { className: 'rule-star', 'aria-hidden': true }, '✦'),
       ),
-      h('h2', { id: 'about-title' }, 'Hi, I’m ', h('em', null, 'Morgan!')),
+      h('h2', { id: 'about-title' }, 'Hi! I’m ', h('em', null, 'Morgan Im.')),
     ),
     h('div', { className: 'about-layout' },
       h('div', { className: 'about-copy' },
