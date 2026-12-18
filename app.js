@@ -1,7 +1,7 @@
 import { createElement as h, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ActionLink, ProcessSteps, ProjectGallery, SectionHeading, SiteHeader } from './components.js?v=im-wordmark-v2';
-import { processSteps, profile, projects } from './content.js';
+import { processSteps, profile, projects } from './content.js?v=about-v1';
 
 function Hero() {
   return h('section', { className: 'hero shell', 'aria-labelledby': 'name' },
@@ -17,6 +17,36 @@ function Hero() {
       h('div', { className: 'hero-actions' },
         h(ActionLink, { href: '#work' }, 'View my work'),
         h(ActionLink, { href: '#about', variant: 'outline', arrow: false }, 'About me'),
+      ),
+    ),
+  );
+}
+
+function AboutMe() {
+  return h('section', { className: 'shell about', id: 'about', tabIndex: -1, 'aria-labelledby': 'about-title' },
+    h('header', { className: 'about-heading' },
+      h('div', { className: 'section-kicker' },
+        h('span', { className: 'eyebrow' }, 'About me'),
+        h('span', { className: 'section-rule', 'aria-hidden': true }),
+        h('span', { className: 'rule-star', 'aria-hidden': true }, '✦'),
+      ),
+      h('h2', { id: 'about-title' }, 'Hi, I’m ', h('em', null, 'Morgan!')),
+    ),
+    h('div', { className: 'about-layout' },
+      h('div', { className: 'about-copy' },
+        profile.about.map(paragraph => h('p', { key: paragraph }, paragraph)),
+      ),
+      h('div', { className: 'about-philosophy' },
+        h('p', null, profile.philosophy),
+      ),
+    ),
+    h('section', { className: 'about-interests', 'aria-labelledby': 'interests-title' },
+      h('h3', { id: 'interests-title' }, 'I’m ', h('em', null, 'also…')),
+      h('ul', { className: 'personal-grid' },
+        profile.interests.map(interest => h('li', { className: 'personal-item', key: interest.title },
+          h('h4', null, interest.title),
+          h('p', null, interest.description),
+        )),
       ),
     ),
   );
@@ -59,12 +89,7 @@ function Portfolio() {
         }),
         h(ProcessSteps, { steps: processSteps }),
       ),
-      h('section', { className: 'shell about', id: 'about', tabIndex: -1, 'aria-labelledby': 'about-title' },
-        h('div', { className: 'about-note' },
-          h('h2', { id: 'about-title' }, 'About me'),
-          h('p', null, profile.about),
-        ),
-      ),
+      h(AboutMe),
     ),
     h('footer', { className: 'contact dark-surface', id: 'contact', tabIndex: -1, 'aria-labelledby': 'contact-title' },
       h('div', { className: 'shell contact-content' },
