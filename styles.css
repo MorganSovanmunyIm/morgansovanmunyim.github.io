@@ -490,6 +490,27 @@ em { color: var(--berry); }
 
 .contact-content { display: grid; justify-items: center; gap: .85rem; padding-block: 1.2rem; }
 .contact h2 { font-size: clamp(2.25rem, 3.9vw, 3.1rem); line-height: .89; }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  max-width: 100%;
+}
+.contact-links .action {
+  min-width: 9.3rem;
+  padding-inline: 1rem;
+  background: #18131caa;
+}
+.contact-links .action:is(:hover, :focus-visible) {
+  color: var(--plum);
+  background: var(--pill);
+}
+.contact-icon { width: 1.05rem; height: 1.05rem; flex: none; }
+@media (max-width: 30rem) {
+  .contact-links { display: grid; width: min(100%, 17rem); gap: .5rem; }
+  .contact-links .action { width: 100%; }
+}
 
 @media (max-width: 62rem) {
   .site-header { padding-inline: 0; }
