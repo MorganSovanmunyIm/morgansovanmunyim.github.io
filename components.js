@@ -54,7 +54,6 @@ const wordmarkWords = ['morgan', 'curious', 'creative'];
 function Wordmark({ profile }) {
   const [active, setActive] = useState(0);
   const resetTimer = useRef(null);
-  const touchPress = useRef(false);
 
   useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
@@ -71,13 +70,13 @@ function Wordmark({ profile }) {
   }
 
   function tap(event) {
-    // Preserve the logo's home link; touch users also get a brief word reveal.
-    if (touchPress.current && event.detail !== 0) {
-      setActive(previous => (previous + 1) % wordmarkWords.length);
-      window.clearTimeout(resetTimer.current);
-      resetTimer.current = window.setTimeout(() => setActive(0), 2400);
-    }
-    touchPress.current = false;
+    // A normal tap or click reveals the next word when already at the top.
+    // Otherwise preserve the logo's original home navigation.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.detail === 0 || window.scrollY > 16) return;
+    event.preventDefault();
+    setActive(previous => (previous + 1) % wordmarkWords.length);
+    window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setActive(0), 3200);
   }
 
   return h('a', {
@@ -87,8 +86,6 @@ function Wordmark({ profile }) {
     'data-active': active,
     onPointerMove: reveal,
     onPointerLeave: event => { if (event.pointerType === 'mouse') reset(); },
-    onPointerDown: event => { touchPress.current = event.pointerType === 'touch' || event.pointerType === 'pen'; },
-    onPointerCancel: () => { touchPress.current = false; },
     onClick: tap,
     onFocus: event => { if (event.currentTarget.matches(':focus-visible')) setActive(1); },
     onBlur: reset,
