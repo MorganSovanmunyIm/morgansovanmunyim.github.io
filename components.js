@@ -49,6 +49,62 @@ export function ActionLink({ href, variant = 'primary', arrow = 'right', label, 
   );
 }
 
+const wordmarkWords = ['morgan', 'curious', 'creative'];
+
+function Wordmark({ profile }) {
+  const [active, setActive] = useState(0);
+  const resetTimer = useRef(null);
+  const touchPress = useRef(false);
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
+  function reset() {
+    window.clearTimeout(resetTimer.current);
+    setActive(0);
+  }
+
+  function reveal(event) {
+    if (event.pointerType !== 'mouse') return;
+    window.clearTimeout(resetTimer.current);
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setActive(event.clientX < bounds.left + bounds.width / 2 ? 1 : 2);
+  }
+
+  function tap(event) {
+    // Preserve the logo's home link; touch users also get a brief word reveal.
+    if (touchPress.current && event.detail !== 0) {
+      setActive(previous => (previous + 1) % wordmarkWords.length);
+      window.clearTimeout(resetTimer.current);
+      resetTimer.current = window.setTimeout(() => setActive(0), 2400);
+    }
+    touchPress.current = false;
+  }
+
+  return h('a', {
+    className: 'wordmark',
+    href: '#top',
+    'aria-label': `${profile.name} home`,
+    'data-active': active,
+    onPointerMove: reveal,
+    onPointerLeave: event => { if (event.pointerType === 'mouse') reset(); },
+    onPointerDown: event => { touchPress.current = event.pointerType === 'touch' || event.pointerType === 'pen'; },
+    onPointerCancel: () => { touchPress.current = false; },
+    onClick: tap,
+    onFocus: event => { if (event.currentTarget.matches(':focus-visible')) setActive(1); },
+    onBlur: reset,
+  },
+    h('span', { className: 'wordmark-ink', 'aria-hidden': true },
+      h('span', { className: 'wordmark-prefix' }, 'im.'),
+      h('span', { className: 'wordmark-suffix' },
+        wordmarkWords.map((word, index) => h('span', {
+          key: word,
+          className: index === active ? 'wordmark-reveal is-active' : 'wordmark-reveal',
+        }, word)),
+      ),
+    ),
+  );
+}
+
 export function SiteHeader({ profile }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef(null);
@@ -80,9 +136,7 @@ export function SiteHeader({ profile }) {
   }
 
   return h('header', { className: 'shell site-header' },
-    h('a', { className: 'monogram', href: '#top', 'aria-label': `${profile.name} home` },
-      h('span', { 'aria-hidden': true }, profile.initials),
-    ),
+    h(Wordmark, { profile }),
     h('span', { className: 'masthead-rule', 'aria-hidden': true }),
     h('nav', { className: 'site-nav', 'aria-label': 'Main navigation', onKeyDown: closeOnEscape },
       h('button', {
