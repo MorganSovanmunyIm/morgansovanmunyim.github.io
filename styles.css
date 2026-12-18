@@ -406,17 +406,72 @@ em { color: var(--berry); }
 
 .process-motif--loops span + span { margin-inline-start: .55rem; transform: rotate(-33deg); }
 
-.about { padding: 0 .85rem 1.25rem; }
-.about-note {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .33rem 1.5rem;
-  align-items: baseline;
-  padding-block-start: .85rem;
-  border-block-start: 1px solid #d6c7d0;
+.about { padding: 1.1rem .85rem clamp(2.5rem, 5vw, 4.5rem); }
+.about-heading h2 { margin-block: .6rem 1.5rem; }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
 }
 
-.about-note h2 { font-size: 1.85rem; }
+.about-copy {
+  display: grid;
+  gap: .9rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+.about-philosophy {
+  border-inline-start: 1px solid var(--line);
+  padding: 1rem 0 1rem clamp(1.25rem, 3vw, 2.25rem);
+  color: var(--berry);
+  font: italic 500 clamp(1.9rem, 3.5vw, 3rem)/1.06 var(--display);
+  letter-spacing: -.025em;
+}
+
+.about-interests { margin-block-start: clamp(2.25rem, 5vw, 3.5rem); }
+.about-interests h3 { font-size: clamp(2rem, 3.5vw, 2.65rem); margin-bottom: 1rem; }
+
+.personal-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.8vw, 1.2rem);
+  padding: 0;
+  margin: 0;
+}
+
+.personal-item {
+  min-width: 0;
+  background: linear-gradient(150deg, #fdf8fa, #f1e6ee);
+  border: 1px solid #dfcbd9;
+  border-radius: var(--radius);
+  padding: clamp(.85rem, 2.1vw, 1.4rem);
+}
+
+.personal-item h4 {
+  margin: 0 0 .5rem;
+  font: 600 clamp(1.55rem, 2.75vw, 2.05rem)/1.05 var(--display);
+  letter-spacing: -.025em;
+  color: var(--berry);
+}
+
+.personal-item p { font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (max-width: 58rem) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+  .about-copy { max-width: 70ch; }
+  .about-philosophy { max-width: 30ch; }
+  .personal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 22rem) {
+  .personal-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .contact {
   background-image: url("./assets/ribbon-footer.webp");
   background-position: center;
