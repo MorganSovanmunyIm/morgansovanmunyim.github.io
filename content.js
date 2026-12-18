@@ -19,6 +19,8 @@ export const profile = {
     { title: 'A dreamer', description: 'Constantly caught between reality and my endless list of what-ifs.' },
   ],
   github,
+  email: 'Im.morgansovanmuny@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/morgan-i-072b062b1/',
   resumeUrl: null,
 };
 
